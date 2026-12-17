@@ -3,7 +3,7 @@
 All notable changes to this project are documented here. Dates are the
 merge dates (UTC) of each pull request, taken from the GitHub PR list;
 titles are the PR titles verbatim. The current packaged version is
-1.2.0 (`plugin.json`).
+1.3.0 (`plugin.json`).
 
 ## [Unreleased]
 

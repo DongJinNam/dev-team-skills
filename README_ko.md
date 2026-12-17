@@ -8,7 +8,9 @@
 에이전트에게 "이 기능 만들어줘"라고 말해라. 기획하고, 구현하고, 테스트하고, 독립 보안
 검수를 받고, 증거 한 페이지를 돌려준다 — 매번 같은 6명의 책임자가.
 
-![데모: 실제 터미널 실행 — verify-harness PASS, 스킬 발견(14개, 오류 0개), 미러 검사](assets/demo.gif)
+![데모: 실제 터미널 실행 — verify-harness PASS, 스킬 발견(오류 0개), 미러 검사](assets/demo.gif)
+
+*녹화는 2026-11-15 기준입니다. 발견 줄의 숫자는 그 커밋에서 네이티브 Codex `skills/list`가 돌려준 개수(14개)이고, 패키지가 제공하는 스킬은 9개입니다: [catalog](skills/catalog.json), [측정](docs/benchmark.md).*
 
 ```
 $ claude   # 또는 codex / antigravity / cursor

@@ -8,7 +8,9 @@ proves the package is intact before your agent runs it.**
 Tell your agent "build this feature". It plans, implements, tests, gets an independent
 security review, and hands back one page of evidence — the same six owners every time.
 
-![Demo: real terminal run — verify-harness PASS, skill discovery (14 skills, 0 errors), mirror check](assets/demo.gif)
+![Demo: real terminal run — verify-harness PASS, skill discovery (0 errors), mirror check](assets/demo.gif)
+
+*The recording is from 2026-11-15. The count on its discovery line is what native Codex `skills/list` returned at that commit (14); the package ships nine skills: [catalog](skills/catalog.json), [measurement](docs/benchmark.md).*
 
 ```
 $ claude   # or codex / antigravity / cursor
