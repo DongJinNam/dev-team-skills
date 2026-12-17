@@ -1,6 +1,7 @@
 {
   "name": "dev-team-skills",
-  "version": "1.2.0",
+  "displayName": "Dev Team Skills & Pragmatic Squad",
+  "version": "1.3.0",
   "description": "Task-sized engineering with six accountable owners, conditional specialist capabilities, tiered decisions, mandatory independent security, and evidence-based external skill adoption.",
   "hooks": "./hooks/hooks.json",
   "author": {

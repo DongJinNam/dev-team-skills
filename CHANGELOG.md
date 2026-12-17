@@ -3,9 +3,13 @@
 All notable changes to this project are documented here. Dates are the
 merge dates (UTC) of each pull request, taken from the GitHub PR list;
 titles are the PR titles verbatim. The current packaged version is
-1.2.0 (`plugin.json`).
+1.3.0 (`plugin.json`).
 
 ## [Unreleased]
+
+### Changed
+- Package version is now 1.3.0 in `plugin.json`, `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json` (top level and `plugins[0]`) and `.codex-plugin/plugin.json`; `.claude-plugin/plugin.json` also carries `displayName` so the Claude plugin directory listing shows the same name as the Codex plugin.
+- The README demo caption no longer states a skill count that disagrees with `skills/catalog.json`; a note records that the recorded discovery line is native Codex `skills/list` at the 2026-11-15 commit.
 
 ### Fixed
 - Release promotion now rewrites the CHANGELOG preamble's "current packaged version" sentence to the new version, so it no longer lags one release behind.
