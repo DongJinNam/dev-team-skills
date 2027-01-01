@@ -1,6 +1,6 @@
 ---
 name: humanizer-kr
-description: Refine Korean interview slides, docs, commit messages, PR descriptions, and code comments into natural Korean while preserving technical facts.
+description: Refine Korean presentation materials, docs, commit messages, PR descriptions, and code comments into natural Korean while preserving technical facts.
 compatibility: Claude Code, Codex, Antigravity, Cursor
 metadata:
   author: hjongc
@@ -54,13 +54,13 @@ This skill is based on the `humanizer-kr` principles. It removes stiff AI transl
 9. **단어가 가진 온도 차이를 활용한다.** Before: "참가자를 모으고 싶다." After: "참가자를 모시고 싶다."
 10. **의미를 전달하되 해석의 여지를 남긴다.** Before: "부모님이 나를 위해 희생하신 만큼 이제는 내가 성공해서 부모님께 효도하고 보답하고 싶다." After: "아버지의 새벽 기상이 생계가 아닌 취미 때문이었으면 좋겠다."
 
-## 3. 면접용 PPT와 발표 메모
+## 3. 독자에게 전달할 결과물 다듬기
 
-- 면접관이 슬라이드 한 장에서 기억할 결론을 제목에 쓴다. “프로젝트 성과” 같은 제목은 실제로 확인한 변화로 바꾼다.
-- 본문에는 그 결론을 뒷받침하는 표, 코드, 화면 중 가장 설득력 있는 근거 하나를 남긴다. 세부 과정은 발표자가 평소 쓰는 말투로 메모에 옮긴다.
-- 본인 결정, 팀 기여, 모델 출력, 독립 검토를 구분한다. 누가 한 일인지 모르면 질문하거나 초안에 [기여 범위 확인]을 남긴다. 모델이 한 일을 지원자의 1인칭 성과로 쓰지 않는다.
-- 숫자는 비교 기준과 분모, 기간, 측정 범위를 함께 쓴다. 실험·사후 검사·운영 성과를 구분한다. 기밀이나 개인 식별 정보는 공개 가능한 표현으로 바꾸고 수치를 새로 만들지 않는다.
-- 발표자가 답할 수 있는지 “어떤 선택을 했고 무엇을 포기했나요?”로 점검한다. 근거가 부족하면 결론의 범위를 좁힌다.
+- 독자가 알아야 할 결론이나 바뀐 점을 첫 문장에 쓴다. 배경은 그 내용을 이해하는 데 필요한 만큼만 남긴다.
+- 원문에서 쓰던 용어와 작성자의 말투를 유지한다. 상투적인 도입, 반복되는 요약, 근거 없는 강조는 덜어낸다.
+- 문서와 발표 자료에는 구체적인 사례나 확인 결과를 남긴다. 발표 자료는 화면에서 읽을 핵심과 말로 설명할 내용을 나눈다.
+- 수치와 출처, 검증 범위, 작성자와 팀의 기여를 원문과 대조한다. 확인할 수 없는 사실이나 경험은 덧붙이지 않는다.
+- 소리 내어 읽고 어색한 문장을 고친 뒤, 독자가 핵심과 근거를 한 번에 짚을 수 있는지 확인한다.
 
 ## Examples
 

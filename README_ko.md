@@ -13,7 +13,7 @@ python3 -IB evals/replay_jsonl.py
 ```
 
 이 명령은 당시 코드를 가져와 검토 후 추가한 다섯 사례만 실행합니다. 예상 결과는 **기본 설정 0/5, 각 스킬 5/5**입니다.
-[원인과 PR 검토 요청 예시](docs/jsonl-case.md) · [실험 원문](docs/decisions/2026-11-07-four-arm-results.md) · [면접 발표 예시](docs/interview-story.ko.md)
+[원인과 PR 검토 요청 예시](docs/jsonl-case.md) · [실험 원문](docs/decisions/2026-11-07-four-arm-results.md)
 
 간단한 문구 수정에는 기본 모델로 시작하세요. 입력 규칙 하나를 놓치면 배포 후 문제가 생기는 작업에서 추가 검토를 시도해 보세요.
 세 과제 합계로 이 스킬을 적용하면 기본 설정 대비 **시간은 17.5%, 캐시 포함 처리 토큰은 68.3% 더 들었습니다.** 과제별로 한 번씩 실행한 결과입니다.

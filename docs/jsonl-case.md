@@ -1,6 +1,6 @@
 # 테스트 58개가 모두 통과했는데 왜 수정이 필요했나
 
-[English summary](#english-summary) · [실험 기록](decisions/2026-11-07-four-arm-results.md) · [면접 발표 예시](interview-story.ko.md)
+[English summary](#english-summary) · [실험 기록](decisions/2026-11-07-four-arm-results.md)
 
 주문 한 건을 한 줄로 저장한다고 하자. 주문 ID에 유니코드 줄 구분 문자 U+2028이 들어 있다.
 JSON 문자열 안에 들어갈 수 있는 문자지만 Python의 `splitlines()`는 여기서도 줄을 자른다.
