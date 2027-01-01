@@ -1,6 +1,6 @@
 # dev-team-skills
 
-[English](README.md) | [한국어](README_ko.md)
+[English](README.md) | [한국어](README_ko.md) | [Design notes (Korean)](https://github.com/DongJinNam/dongjinnam.github.io/blob/master/src/content/posts/dev-team-skills-engineering-squad-evolution.md) | [Maintainer](https://github.com/DongJinNam)
 
 **A six-owner engineering squad for your coding agent — with a deterministic harness that
 proves the package is intact before your agent runs it.**
