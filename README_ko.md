@@ -1,6 +1,6 @@
 # dev-team-skills
 
-[English](README.md) | [한국어](README_ko.md)
+[English](README.md) | [한국어](README_ko.md) | [스쿼드 설계와 검증 기록](https://github.com/DongJinNam/dongjinnam.github.io/blob/master/src/content/posts/dev-team-skills-engineering-squad-evolution.md) | [작성자](https://github.com/DongJinNam)
 
 **코딩 에이전트용 6인 책임자 엔지니어링 스쿼드 — 에이전트가 실행하기 전에 패키지가
 온전한지 증명하는 결정론적 하네스 포함.**
