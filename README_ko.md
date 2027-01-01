@@ -1,28 +1,24 @@
 # dev-team-skills
 
-[English](README.md) | [한국어](README_ko.md)
+[English](README.md) | [한국어](README_ko.md) | [스쿼드 설계와 검증 기록](https://github.com/DongJinNam/dongjinnam.github.io/blob/master/src/content/posts/dev-team-skills-engineering-squad-evolution.md) | [작성자](https://github.com/DongJinNam)
 
-**코딩 에이전트용 6인 책임자 엔지니어링 스쿼드 — 에이전트가 실행하기 전에 패키지가
-온전한지 증명하는 결정론적 하네스 포함.**
+**테스트를 다 통과했는데 왜 수정이 필요했을까요?** dev-team-skills는 코딩 에이전트가 무엇을 바꿨고 어떻게 확인했는지, 어디에 독립 검토가 필요한지 기록하도록 돕습니다.
 
-에이전트에게 "이 기능 만들어줘"라고 말해라. 기획하고, 구현하고, 테스트하고, 독립 보안
-검수를 받고, 증거 한 페이지를 돌려준다 — 매번 같은 6명의 책임자가.
+Codex로 세 과제를 풀었을 때 네 조건 모두 자동 검사 58개를 통과했습니다. 이후 검토자가 기본 설정의 결과물에서 정상 ID 하나가 두 줄로 쪼개지는 버그를 찾았습니다. dev-team-skills, Superpowers, ECC를 적용한 구현에서는 ID가 그대로 유지됐습니다.
 
-![데모: 실제 터미널 실행 — verify-harness PASS, 스킬 발견(오류 0개), 미러 검사](assets/demo.gif)
+**실패한 입력을 직접 확인해 보세요.** 코드를 검토한 뒤 저장소 루트에서 Python 3.10 이상으로 실행하세요. 플러그인 설치나 API 키는 필요 없습니다.
 
-*녹화는 2026-11-15 기준입니다. 발견 줄의 숫자는 그 커밋에서 네이티브 Codex `skills/list`가 돌려준 개수(14개)이고, 패키지가 제공하는 스킬은 9개입니다: [catalog](skills/catalog.json), [측정](docs/benchmark.md).*
-
-```
-$ claude   # 또는 codex / antigravity / cursor
-> engineering-squad로 이 기능 구현해줘
-  Tech Lead      → 범위, 계획, 비용 등급
-  Engineering    → 구현 (1개 파일, 표준 라이브러리 우선)
-  Quality        → 완료 기준 → 테스트 → 실제 결과
-  Security       → 최신 head 독립 PASS
-  Result         → 테스트 3개 추가, 신규 의존성 0개, 증거는 docs/에
+```sh
+python3 -IB evals/replay_jsonl.py
 ```
 
-*예시(실행 아님).*
+이 명령은 당시 코드를 가져와 검토 후 추가한 다섯 사례만 실행합니다. 예상 결과는 **기본 설정 0/5, 각 스킬 5/5**입니다.
+[원인과 PR 검토 요청 예시](docs/jsonl-case.md) · [실험 원문](docs/decisions/2026-11-07-four-arm-results.md)
+
+간단한 문구 수정에는 기본 모델로 시작하세요. 입력 규칙 하나를 놓치면 배포 후 문제가 생기는 작업에서 추가 검토를 시도해 보세요.
+세 과제 합계로 이 스킬을 적용하면 기본 설정 대비 **시간은 17.5%, 캐시 포함 처리 토큰은 68.3% 더 들었습니다.** 과제별로 한 번씩 실행한 결과입니다.
+
+다시 볼 예제라면 Star로 저장해 두세요. 다섯 검사가 놓친 입력이 있다면 Fork 후 예상 결과와 근거가 되는 규칙을 함께 적어 PR로 제안해 주세요.
 
 **설치 (한 줄, 호스트 선택)**
 
@@ -34,18 +30,6 @@ $ claude   # 또는 codex / antigravity / cursor
 | Antigravity / Cursor | `bash scripts/setup-antigravity.sh workspace` / `bash scripts/setup-cursor.sh` |
 
 **훅·커맨드 (Claude Code만)** — SessionStart가 진입 규칙을 주입하고, Stop은 `verify-harness` 실패 시 종료를 막는다. 슬래시 커맨드: `/dev-team-skills:squad`, `/review`, `/verify`, `/ship`. 다른 호스트는 훅을 무시한다. 끄려면 설치된 플러그인 복사본에서 `hooks/hooks.json`을 지운다.
-
-**약속이 아니라 증거** — 같은 모델의 4-arm 예비 비교(과제당 3개):
-Superpowers 대비 토큰 −15.6% / 시간 −7.4%, ECC 대비 −20.9% / −14.3%. 작은 표본, 로컬 스킬
-계층만 비교, 기본 설정이 더 쌌다. [절차](evals/skill-comparison.md) · [결과](docs/decisions/2026-11-07-four-arm-results.md)
-
-**Superpowers / BMAD / Spec-Kit과 뭐가 다른가** — 이 저장소는 프로세스를 소유하지 않는다.
-이미 하는 일에 6명의 책임자를 붙이고, 각 책임자는 의식이 아니라 증거를 돌려준다.
-Superpowers와 Spec-Kit이 계획하고 만드는 방법을 정한다면, dev-team-skills는 과제마다 범위·
-구현·테스트·보안·배포의 책임자가 누구인지 정한다. 이미 갖춘 워크플로가 있으면 스쿼드가
-그 안에 들어가고, 없으면 6명의 책임자가 기획·코드·테스트·독립 보안 검수를 가리는 가장 작은 팀이다.
-
-<!-- 소셜 미리보기: assets/social.png (P0-5에서 들어온다. 저장소 Settings의 소셜 미리보기로 설정) -->
 
 ---
 

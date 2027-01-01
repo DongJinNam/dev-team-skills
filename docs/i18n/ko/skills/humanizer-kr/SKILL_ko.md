@@ -1,11 +1,11 @@
 ---
 name: humanizer-kr
 description: >-
-  Use this skill to refine Korean documentation, commit messages, PR descriptions, and code comments into clear, concise, natural Korean, removing robotic AI tone and translation artifacts while preserving 100% technical facts.
+  Use this skill to refine Korean presentation materials, documentation, commit messages, PR descriptions, and code comments into clear, concise, natural Korean, removing robotic AI tone and translation artifacts while preserving 100% technical facts.
 compatibility: Claude Code, Codex, Antigravity, Cursor
 metadata:
   author: hjongc
-  version: "1.1.0"
+  version: "1.2.0"
   tags: ["korean", "writing", "humanizer"]
 ---
 
@@ -53,3 +53,11 @@ metadata:
 8. **비유는 화려함보다 정확성을 우선합니다.** Before: "퍼스널 브랜딩은 무한한 가능성의 바다를 항해하는 위대한 여정이다." After: "퍼스널 브랜딩은 특정 분야의 3명을 떠올렸을 때, 그중 한 명이 내가 되도록 만드는 일이다."
 9. **단어가 가진 온도 차이를 활용합니다.** Before: "참가자를 모으고 싶다." After: "참가자를 모시고 싶다."
 10. **의미를 전달하되 해석의 여지를 남깁니다.** Before: "부모님이 나를 위해 희생하신 만큼 이제는 내가 성공해서 부모님께 효도하고 보답하고 싶다." After: "아버지의 새벽 기상이 생계가 아닌 취미 때문이었으면 좋겠다."
+
+## 3. 독자에게 전달할 결과물 다듬기
+
+- 독자가 알아야 할 결론이나 바뀐 점을 첫 문장에 쓴다. 배경은 그 내용을 이해하는 데 필요한 만큼만 남긴다.
+- 원문에서 쓰던 용어와 작성자의 말투를 유지한다. 상투적인 도입, 반복되는 요약, 근거 없는 강조는 덜어낸다.
+- 문서와 발표 자료에는 구체적인 사례나 확인 결과를 남긴다. 발표 자료는 화면에서 읽을 핵심과 말로 설명할 내용을 나눈다.
+- 수치와 출처, 검증 범위, 작성자와 팀의 기여를 원문과 대조한다. 확인할 수 없는 사실이나 경험은 덧붙이지 않는다.
+- 소리 내어 읽고 어색한 문장을 고친 뒤, 독자가 핵심과 근거를 한 번에 짚을 수 있는지 확인한다.
