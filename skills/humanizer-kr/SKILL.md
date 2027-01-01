@@ -1,10 +1,10 @@
 ---
 name: humanizer-kr
-description: Refine Korean docs, commit messages, PR descriptions, and code comments into natural Korean while preserving technical facts.
+description: Refine Korean interview slides, docs, commit messages, PR descriptions, and code comments into natural Korean while preserving technical facts.
 compatibility: Claude Code, Codex, Antigravity, Cursor
 metadata:
   author: hjongc
-  version: "1.1.0"
+  version: "1.2.0"
   tags: ["korean", "writing", "humanizer"]
 ---
 
@@ -53,6 +53,14 @@ This skill is based on the `humanizer-kr` principles. It removes stiff AI transl
 8. **비유는 화려함보다 정확성을 우선한다.** Before: "퍼스널 브랜딩은 무한한 가능성의 바다를 항해하는 위대한 여정이다." After: "퍼스널 브랜딩은 특정 분야의 3명을 떠올렸을 때, 그중 한 명이 내가 되도록 만드는 일이다."
 9. **단어가 가진 온도 차이를 활용한다.** Before: "참가자를 모으고 싶다." After: "참가자를 모시고 싶다."
 10. **의미를 전달하되 해석의 여지를 남긴다.** Before: "부모님이 나를 위해 희생하신 만큼 이제는 내가 성공해서 부모님께 효도하고 보답하고 싶다." After: "아버지의 새벽 기상이 생계가 아닌 취미 때문이었으면 좋겠다."
+
+## 3. 면접용 PPT와 발표 메모
+
+- 면접관이 슬라이드 한 장에서 기억할 결론을 제목에 쓴다. “프로젝트 성과” 같은 제목은 실제로 확인한 변화로 바꾼다.
+- 본문에는 그 결론을 뒷받침하는 표, 코드, 화면 중 가장 설득력 있는 근거 하나를 남긴다. 세부 과정은 발표자가 평소 쓰는 말투로 메모에 옮긴다.
+- 본인 결정, 팀 기여, 모델 출력, 독립 검토를 구분한다. 누가 한 일인지 모르면 질문하거나 초안에 [기여 범위 확인]을 남긴다. 모델이 한 일을 지원자의 1인칭 성과로 쓰지 않는다.
+- 숫자는 비교 기준과 분모, 기간, 측정 범위를 함께 쓴다. 실험·사후 검사·운영 성과를 구분한다. 기밀이나 개인 식별 정보는 공개 가능한 표현으로 바꾸고 수치를 새로 만들지 않는다.
+- 발표자가 답할 수 있는지 “어떤 선택을 했고 무엇을 포기했나요?”로 점검한다. 근거가 부족하면 결론의 범위를 좁힌다.
 
 ## Examples
 
