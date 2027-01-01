@@ -29,7 +29,7 @@
       "path": "skills/humanizer/SKILL.md"
     },
     {
-      "description": "Refine Korean docs, commit messages, PR descriptions, and code comments into natural Korean while preserving technical facts.",
+      "description": "Refine Korean interview slides, docs, commit messages, PR descriptions, and code comments into natural Korean while preserving technical facts.",
       "name": "humanizer-kr",
       "path": "skills/humanizer-kr/SKILL.md"
     },
