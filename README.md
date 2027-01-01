@@ -2,25 +2,23 @@
 
 [English](README.md) | [한국어](README_ko.md) | [Design notes (Korean)](https://github.com/DongJinNam/dongjinnam.github.io/blob/master/src/content/posts/dev-team-skills-engineering-squad-evolution.md) | [Maintainer](https://github.com/DongJinNam)
 
-**A six-owner engineering squad for your coding agent — with a deterministic harness that
-proves the package is intact before your agent runs it.**
+**What did the tests miss?** dev-team-skills helps coding agents document the change, the checks they ran, and what still needs independent review.
 
-Tell your agent "build this feature". It plans, implements, tests, gets an independent
-security review, and hands back one page of evidence — the same six owners every time.
+In one Codex pilot, every setup passed 58 checks across three tasks. A reviewer found that the default JSONL fix split a valid ID into two lines. The fixes produced with dev-team-skills, Superpowers and ECC kept it intact.
 
-![Demo: real terminal run — verify-harness PASS, skill discovery (14 skills, 0 errors), mirror check](assets/demo.gif)
+**Try the failing input.** From a reviewed checkout, run this with Python 3.10+. No plugin or API key is required.
 
-```
-$ claude   # or codex / antigravity / cursor
-> engineering-squad로 이 기능 구현해줘
-  Tech Lead      → scope, plan, cost tier
-  Engineering    → implement (1 file, stdlib first)
-  Quality        → AC → test → actual result
-  Security       → independent PASS on current head
-  Result         → 3 tests added, 0 new deps, evidence in docs/
+```sh
+python3 -IB evals/replay_jsonl.py
 ```
 
-*Example (not a real run).*
+The command runs archived code against five checks added after review. Expect **0/5 for defaults and 5/5 for each skill set**.
+[Read the case and try a review prompt](docs/jsonl-case.md) · [Inspect the pilot](docs/decisions/2026-11-07-four-arm-results.md)
+
+Use defaults for a quick wording fix. Try the extra review when a missed input rule could break a release.
+Across three tasks, this skill layer took **17.5% more time** and processed **68.3% more tokens** than defaults, including cached input. One run per task cannot establish a general advantage.
+
+Star this repo to revisit the example. To contribute, fork it and propose one input the five checks miss, with its expected result and the rule that justifies it.
 
 **Install (one line, pick your host)**
 
@@ -32,19 +30,6 @@ $ claude   # or codex / antigravity / cursor
 | Antigravity / Cursor | `bash scripts/setup-antigravity.sh workspace` / `bash scripts/setup-cursor.sh` |
 
 **Hooks & commands (Claude Code only)** — SessionStart injects the entry rules; Stop blocks the turn when `verify-harness` fails. Slash commands: `/dev-team-skills:squad`, `/review`, `/verify`, `/ship`. Other hosts ignore the hooks. Disable by deleting `hooks/hooks.json` from the installed plugin copy.
-
-**Evidence, not promises** — matched 4-arm pilot on the same model (3 tasks each):
-vs Superpowers −15.6% tokens / −7.4% time; vs ECC −20.9% / −14.3%. Small sample, local skill
-layer only, defaults were cheaper. [Protocol](evals/skill-comparison.md) · [Results](docs/decisions/2026-11-07-four-arm-results.md)
-
-**Why not Superpowers / BMAD / Spec-Kit** — this repo is not a process owner. It assigns six
-accountable owners to the work you already do, and each owner hands back evidence instead of
-a ceremony. Superpowers and Spec-Kit define how you plan and build; dev-team-skills defines
-who is accountable for scope, implementation, tests, security, and delivery on each task.
-If you already have a workflow, the squad slots into it; if you don't, six owners are the
-smallest team that still covers planning, code, tests, and an independent security check.
-
-<!-- Social preview: assets/social.png (arrives with P0-5; set as the repo social preview in Settings) -->
 
 ---
 
